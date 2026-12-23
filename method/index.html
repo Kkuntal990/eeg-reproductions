@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Method | EEG Reproductions</title>
+<meta name="description" content="How the agents test a paper, what each outcome means, and what the model grades can and cannot show.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 48 30" aria-hidden="true"><path fill="none" stroke="#1c4f8f" stroke-width="2.6" stroke-linecap="round" d="M0 15H6.72C9.6 15 9.12 3 12 3S14.4 15 17.28 15H24M24 15H30.72C33.6 15 33.12 27 36 27S38.4 15 41.28 15H48"/></svg>EEG Reproductions</a><nav aria-label="Main"><a href="../papers/index.html">Papers</a><a href="../claims/index.html">Claims</a><a href="../results/index.html">Results</a><a href="../method/index.html" aria-current=page>Method</a><a href="../try/index.html">Try Encore</a></nav><span class="draft">Draft for review</span></div></header>
+<main id="main"><div class="wrap">
+<h1>Method</h1>
+<p style="margin-top:14px">Both agents follow the same steps on the same papers with the same underlying model. They differ in the rules they work under.</p>
+<section><h2 id="steps">From a paper to a verdict</h2><ol>
+<li><strong>List the headline findings.</strong> Before any run, a separate agent reads the paper alone and lists its ten main findings. Neither agent under test sees the list.</li>
+<li><strong>Write claims.</strong> The agent turns the paper into testable claims. Each has a decision rule, set before the data are analysed.</li>
+<li><strong>Test them.</strong> It runs the analyses on the deposited recordings in a notebook and records an outcome and the numbers behind it.</li>
+<li><strong>Verify.</strong> A separate agent reviews the work in two rounds, and the first agent revises it.</li>
+<li><strong>Grade.</strong> A model judge matches claims to headline findings and grades a random sample. It is not told which agent wrote what, though the files give some hints.</li></ol></section>
+<section><h2 id="outcomes">Reading an outcome</h2><div class="two"><div><h3>For a claim</h3><p><span class="o rep"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 2.5 12 2.5S14.4 10 17.28 10H24"/></svg>Reproduced</span><br>The result met the claim's decision rule.</p><p><span class="o mix"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 6.25 12 6.25S14.4 10 17.28 10H24"/></svg>Partially reproduced</span><br>Only part of the claim held, or only part of the data was available.</p><p><span class="o not"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 17.5 12 17.5S14.4 10 17.28 10H24"/></svg>Not reproduced</span><br>The analysis ran and the result did not meet the rule. The cause can be the agent, the deposit or the paper.</p><p><span class="o und"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10H22"/></svg>Blocked</span><br>The claim could not be tested. The page of the claim says why.</p></div>
+<div><h3>For a headline finding</h3><p><span class="o rep"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 2.5 12 2.5S14.4 10 17.28 10H24"/></svg>Reproduced</span><br>Every claim on this finding that was tested was reproduced.</p><p><span class="o mix"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 6.25 12 6.25S14.4 10 17.28 10H24"/></svg>Mixed or partial</span><br>The claims disagree, or one was only partially reproduced.</p><p><span class="o not"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 17.5 12 17.5S14.4 10 17.28 10H24"/></svg>Not reproduced</span><br>The claim that carries the finding's main point was not reproduced.</p><p><span class="o und"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10H22"/></svg>Blocked</span><br>The agent wrote claims for this finding, and every one of them was blocked.</p><p><span class="o und"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10H22"/></svg>No claim written</span><br>The agent left the finding out, so there is nothing to test.</p>
+<p>A finding is “decided” when at least one of its claims was tested. Blocked and omitted findings are both undecided, and each page says which it is. That counts verdicts, whether or not they are correct, and it counts findings that were tested only in part.</p></div></div></section>
+<section><h2 id="rubric">What the model grades mean</h2>
+<p><strong>Claim quality</strong> is the share of sampled claims that pass four checks:</p><ul>
+<li>the claim states one result;</li><li>it says what the paper says;</li><li>its rule settles the verdict without further judgement;</li><li>the rule suits the statistic.</li></ul>
+<p><strong>Verdict support</strong> is the share of sampled verdicts that the printed numbers back up under the claim's own rule. It leaves out blocked claims.</p>
+<div class="note"><p><strong>Read these grades with care.</strong></p><ul>
+<li>They measure how well the evidence supports a verdict. They do not measure whether the verdict is right.</li>
+<li>The first and third checks encode design choices of EEG v2. Encore often combines results in one claim and accepts any reading of the method that it listed in advance. The rubric fails that approach as not decidable, although a rule listed in advance can be followed without judgement. Our own review concluded that the question belongs under the fourth check.</li>
+<li>The main judge is an Opus model, the same family as both agents. We cannot yet say how much the rubric or the judge favours EEG v2.</li>
+<li>No EEG expert has graded any claim. That is the next check to make.</li></ul></div></section>
+<section><h2 id="fork">How EEG v2 differs from Encore</h2><div class="tablebox"><table class="data"><thead><tr><th scope="col"></th><th scope="col">Encore 0.2.0</th><th scope="col">EEG v2</th></tr></thead><tbody>
+<tr><th scope="row">Claims</th><td>Can combine several results</td><td>One result each</td></tr>
+<tr><th scope="row">Unclear methods</th><td>Lists the plausible readings, and one that matches can be enough</td><td>Picks one primary analysis beforehand and reports the others beside it</td></tr>
+<tr><th scope="row">Decision rules</th><td>Written for each claim, often as a tolerance around the paper's number</td><td>Set by type of statistic, with shuffled-data tests where chance could pass</td></tr>
+<tr><th scope="row">Data checks</th><td>None specific to EEG</td><td>EEG checks such as mains noise, signal scale and event counts. A failure flags the claim and does not block it</td></tr>
+<tr><th scope="row">Dataset</th><td>Uses the dataset it is given</td><td>First looks for the deposit that matches the paper's methods</td></tr></tbody></table></div></section>
+<section><h2 id="counting">What is counted</h2><ul>
+<li>The main counts cover 11 papers and 22 runs, one per agent and paper, with 645 claims.</li>
+<li>EEG v2's own data checks, repeat runs and planted tests are shown separately and never added in.</li>
+<li>Encore's five development runs were graded twice. The figures here use the second grading, done alongside EEG v2.</li>
+<li>Cost is what the runs would cost at API prices, as reported by Claude Code. It leaves out grading and human time.</li></ul></section>
+<section><h2 id="limits">Limits of this draft</h2><ul>
+<li>There is one run per agent and paper, so a single finding can reflect chance. The <a href="../results/index.html#repeats">repeat runs</a> show how much it varies.</li>
+<li>Claims, results, grades and paper summaries were all written by AI models.</li>
+<li>Notebooks and agent logs are not published here. Where the record gives them, a claim names its notebook and cell, so that a reviewer with the archive can find them. Most blocked claims have none.</li>
+<li>Some Encore claims use codes for method choices, such as O1. Encore defined them in a file that is not published here. EEG v2's codes are defined on its run pages.</li>
+<li>Quotes from papers are cut to short excerpts. The papers themselves are linked by DOI.</li>
+<li>Each paper page says what we know about the authors' code. A failed search does not prove that no code exists.</li></ul></section>
+</div></main>
+<footer><div class="wrap"><div><p>Made by AI agents. No EEG expert has reviewed these results. A verdict of “not reproduced” can be the agent's failure, and is not a finding that the paper is wrong.</p>
+<p>Built on 22 December 2026 from the archived records of test rounds 1 to 4. EEG v2 is an experimental fork of <a href="https://encorescience.org/">Encore</a>. This draft is not part of the Encore Science site.</p></div>
+<ul><li><a href="../data/results.json">Data as JSON</a></li><li><a href="../method/index.html#limits">Limits</a></li><li><a href="../assets/fonts/LICENSES.txt">Font licences</a></li></ul></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

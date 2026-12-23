@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claims | EEG Reproductions</title>
+<meta name="description" content="Search every claim tested by Encore and EEG v2.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 48 30" aria-hidden="true"><path fill="none" stroke="#1c4f8f" stroke-width="2.6" stroke-linecap="round" d="M0 15H6.72C9.6 15 9.12 3 12 3S14.4 15 17.28 15H24M24 15H30.72C33.6 15 33.12 27 36 27S38.4 15 41.28 15H48"/></svg>EEG Reproductions</a><nav aria-label="Main"><a href="../papers/index.html">Papers</a><a href="../claims/index.html" aria-current=page>Claims</a><a href="../results/index.html">Results</a><a href="../method/index.html">Method</a><a href="../try/index.html">Try Encore</a></nav><span class="draft">Draft for review</span></div></header>
+<main id="main"><div class="wrap">
+<h1>Claims</h1>
+<p style="margin-top:14px">Search all 645 claims from the 22 main runs: 252 written by Encore and 393 by EEG v2. Repeat runs, planted tests and EEG v2's own data checks are not included.</p>
+<div id="claimsearch"><div class="bar-top"><input type="search" id="q" placeholder="Search claims, for example theta or P300" aria-label="Search claims"></div>
+<div class="chips"><select id="agent" aria-label="Agent"><option value="">Both agents</option><option value="encore">Encore</option><option value="eeg-v2">EEG v2</option></select>
+<select id="outcome" aria-label="Outcome"><option value="">Any outcome</option><option value="r">Reproduced</option><option value="p">Partially reproduced</option><option value="n">Not reproduced</option><option value="b">Blocked</option></select>
+<select id="paper" aria-label="Paper"><option value="">All papers</option><option value="pavlov-2020">Pavlov and Kotchoubey 2020</option><option value="alatorre-cruz-2022">Alatorre-Cruz et al. 2022</option><option value="bai-2025">Bai et al. 2025</option><option value="emmorey-2025">Emmorey et al. 2025</option><option value="rozado-2015">Rozado et al. 2015</option><option value="ofner-2019">Ofner et al. 2019</option><option value="chailloux-peguero-2020">Chailloux Peguero et al. 2020</option><option value="lahijanian-2024">Lahijanian et al. 2024</option><option value="wairagkar-2018">Wairagkar et al. 2018</option><option value="nakanishi-2015">Nakanishi et al. 2015</option><option value="jackson-2019">Jackson et al. 2019</option></select></div>
+<p class="count" id="n" role="status">645 claims</p><div id="hits"><noscript><p>This search needs JavaScript. Every claim is also listed on the page of its run, linked from <a href="../papers/index.html">Papers</a>.</p></noscript></div><button class="chip" type="button" id="more" hidden>Show more claims</button>
+<div hidden><span id="g-r"><span class="o rep"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 2.5 12 2.5S14.4 10 17.28 10H24"/></svg>Reproduced</span></span><span id="g-p"><span class="o mix"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 6.25 12 6.25S14.4 10 17.28 10H24"/></svg>Partially reproduced</span></span><span id="g-n"><span class="o not"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M0 10H6.72C9.6 10 9.12 17.5 12 17.5S14.4 10 17.28 10H24"/></svg>Not reproduced</span></span><span id="g-b"><span class="o und"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10H22"/></svg>Blocked</span></span></div></div>
+</div></main>
+<footer><div class="wrap"><div><p>Made by AI agents. No EEG expert has reviewed these results. A verdict of “not reproduced” can be the agent's failure, and is not a finding that the paper is wrong.</p>
+<p>Built on 22 December 2026 from the archived records of test rounds 1 to 4. EEG v2 is an experimental fork of <a href="https://encorescience.org/">Encore</a>. This draft is not part of the Encore Science site.</p></div>
+<ul><li><a href="../data/results.json">Data as JSON</a></li><li><a href="../method/index.html#limits">Limits</a></li><li><a href="../assets/fonts/LICENSES.txt">Font licences</a></li></ul></div></footer>
+<script src="../assets/claims.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>
