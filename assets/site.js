@@ -11,7 +11,7 @@
   function openTarget() {
     var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
     if (!el) return;
-    if (el.hidden) { var all = $('.chip[data-f="all"]'); if (all) all.click(); var q = $("#claim-q"); if (q && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); } }
+    if (el.hidden) { var box = el.closest("[data-list]"), all = $('.chip[data-f="all"]', box), q = $("input[type=search]", box); if (all) all.click(); if (q && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); } }
     if (el.tagName === "DETAILS") el.open = true;
     el.scrollIntoView();
   }
@@ -53,7 +53,7 @@
     };
     var order = function () {
       var s = sort.value;
-      rows.slice().sort(function (a, b) { return s === "year" ? b.dataset.year - a.dataset.year : s === "split" ? b.dataset.split - a.dataset.split : s === "name" ? a.dataset.name.localeCompare(b.dataset.name) : a.dataset.i - b.dataset.i; }).forEach(function (r) { list.appendChild(r); });
+      rows.slice().sort(function (a, b) { return s === "year" ? b.dataset.year - a.dataset.year : s === "rep" ? b.dataset.rep - a.dataset.rep : s === "name" ? a.dataset.name.localeCompare(b.dataset.name) : a.dataset.i - b.dataset.i; }).forEach(function (r) { list.appendChild(r); });
     };
     rq.addEventListener("input", apply); boxes.forEach(function (b) { b.addEventListener("change", apply); });
     sort.addEventListener("change", function () { order(); apply(); });
@@ -67,24 +67,24 @@
     order(); apply();
   }
 
-  // Search over every claim. window.CLAIMS = {papers:[[slug,label]], claims:[[paper, arm, outcome, id, statement]]}
+  // Search over every claim. window.CLAIMS = {papers:[[slug,label]], claims:[[paper, outcome, id, statement]]}
   var cs = $("#claimsearch");
   if (cs && window.CLAIMS) {
-    var D = window.CLAIMS, NAMES = { r: "Reproduced", p: "Partially reproduced", n: "Not reproduced", b: "Blocked" }, ARMS = { "encore": "Encore", "eeg-v2": "EEG v2" };
-    var f1 = { q: $("#q"), agent: $("#agent"), outcome: $("#outcome"), paper: $("#paper") }, show = 40, out = $("#hits"), more = $("#more");
+    var D = window.CLAIMS, NAMES = { r: "Reproduced", p: "Partially reproduced", n: "Not reproduced", b: "Blocked" };
+    var f1 = { q: $("#q"), outcome: $("#outcome"), paper: $("#paper") }, show = 40, out = $("#hits"), more = $("#more");
     var u = new URLSearchParams(location.search);
     Object.keys(f1).forEach(function (k) { if (u.get(k)) f1[k].value = u.get(k); if (f1[k].tagName === "SELECT" && f1[k].selectedIndex < 0) f1[k].selectedIndex = 0; });
-    var idx = D.claims.map(function (c) { return norm(c[4] + " " + c[3] + " " + D.papers[c[0]][1]); });
+    var idx = D.claims.map(function (c) { return norm(c[3] + " " + c[2] + " " + D.papers[c[0]][1]); });
     var draw = function () {
-      var ws = words(f1.q.value), a = f1.agent.value, o = f1.outcome.value, pp = f1.paper.value, p = new URLSearchParams();
+      var ws = words(f1.q.value), o = f1.outcome.value, pp = f1.paper.value, p = new URLSearchParams();
       Object.keys(f1).forEach(function (k) { if (f1[k].value) p.set(k, f1[k].value); }); setUrl(p);
-      var m = D.claims.filter(function (c, i) { return (!a || c[1] === a) && (!o || c[2] === o) && (!pp || D.papers[c[0]][0] === pp) && hit(idx[i], ws); });
+      var m = D.claims.filter(function (c, i) { return (!o || c[1] === o) && (!pp || D.papers[c[0]][0] === pp) && hit(idx[i], ws); });
       $("#n").textContent = m.length + (m.length === 1 ? " claim" : " claims"); out.textContent = "";
       m.slice(0, show).forEach(function (c) {
         var row = document.createElement("div"), lab = document.createElement("span"), d = document.createElement("div"), t = document.createElement("a"), s = document.createElement("p");
-        row.className = "hit"; lab.innerHTML = $("#g-" + c[2]).innerHTML;
-        t.href = "../papers/" + D.papers[c[0]][0] + "/" + c[1] + "/index.html#claim-" + encodeURIComponent(c[3]); t.textContent = c[4];
-        s.className = "small soft"; s.textContent = D.papers[c[0]][1] + ", tested by " + ARMS[c[1]];
+        row.className = "hit"; lab.innerHTML = $("#g-" + c[1]).innerHTML;
+        t.href = "../papers/" + D.papers[c[0]][0] + "/index.html#claim-" + encodeURIComponent(c[2]); t.textContent = c[3];
+        s.className = "small soft"; s.textContent = D.papers[c[0]][1];
         d.appendChild(t); d.appendChild(s); row.appendChild(lab); row.appendChild(d); out.appendChild(row);
       });
       more.hidden = m.length <= show;

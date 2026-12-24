@@ -41,7 +41,7 @@ section{margin-top:64px}section:first-child{margin-top:0}
 .o svg{width:24px;height:20px;flex:none}
 .rep{color:var(--rep)}.mix{color:var(--mix)}.not{color:var(--not)}.und{color:var(--und)}
 .trace{display:block;height:auto;max-width:100%}
-.trace path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trace a:focus-visible{outline:2px solid var(--link)}.trace path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .o svg path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .trace path.und,.o.und svg path{stroke-dasharray:1.5 4}
 .trace text{font:500 9px var(--sans);fill:var(--soft);text-anchor:middle}
@@ -58,16 +58,16 @@ section{margin-top:64px}section:first-child{margin-top:0}
 .matrix thead th{font-weight:500;font-size:.875rem;color:var(--soft);padding-bottom:8px}
 .matrix tbody th{font-weight:400;width:40%}
 .matrix tbody th a{font-weight:500}
-.matrix .trace{width:210px}
+.matrix .trace{width:260px}
 .matrix .group th{padding-top:26px;font-weight:600;color:var(--ink);width:auto}
-.cell{display:flex;align-items:center;gap:12px}
+.overall{max-width:760px}.overall ul{display:flex;flex-wrap:wrap;gap:6px 30px;list-style:none;margin:12px 0 8px;padding:0;max-width:none}.overall li{display:flex;align-items:baseline;gap:10px;margin:0}.overall .o svg{align-self:center}.overall b{font-family:var(--serif);font-size:1.75rem;font-weight:500;line-height:1.1}.hero .overall p{font-size:.875rem}
 .tablebox{overflow-x:auto}
 table.data{border-collapse:collapse;width:100%;font-size:.9375rem;margin:0 0 14px}
 table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 16px 10px 0;text-align:left;vertical-align:top}
 table.data thead th{font-weight:500;color:var(--soft);font-size:.875rem;vertical-align:bottom}
 table.data tbody th{font-weight:500}
 table.data td{font-variant-numeric:tabular-nums}
-.bar{display:block;height:8px;border-radius:2px;background:var(--enc);margin-top:6px}.bar.v2{background:var(--v2)}
+.bar{display:block;height:8px;border-radius:2px;background:var(--v2);margin-top:6px}
 .barbox{min-width:130px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
 .note{border-left:3px solid var(--line);padding:2px 0 2px 16px;color:var(--soft);max-width:70ch;margin:0 0 16px}
@@ -86,9 +86,8 @@ input[type=search],select{font:inherit;font-size:.9375rem;border:1px solid #b9c4
 .link{background:none;border:0;padding:0;font:inherit;font-size:.875rem;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .paper{border-top:1px solid var(--line);padding:20px 0}
 .paper h2{font-size:1.25rem;margin:2px 0 6px}.paper h2 a{color:var(--ink);text-decoration:none}.paper h2 a:hover{text-decoration:underline}
-.paper .traces{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:10px}
-.paper .traces .trace{width:190px}
-.paper .traces b{font-weight:500}
+.paper .traces{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-top:10px}
+.paper .traces .trace{width:240px}
 [hidden]{display:none!important}
 /* record */
 .record{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;margin-top:26px}
@@ -96,27 +95,23 @@ input[type=search],select{font:inherit;font-size:.9375rem;border:1px solid #b9c4
 .record aside h2{font:600 .875rem/1.4 var(--sans);margin:18px 0 4px}.record aside h2:first-child{margin-top:0}
 .record aside p{margin:0 0 6px}
 .byline{margin:14px 0 0}
-.compare{width:100%;border-collapse:collapse;table-layout:fixed}
-.compare th,.compare td{padding:12px 20px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.compare thead th{font-family:var(--serif);font-size:1.25rem;font-weight:500}
-.compare tbody th{font-weight:500;font-size:.9375rem;width:24%}.compare col:first-child{width:24%}
-.compare .trace{width:290px}
+.bigtrace{max-width:600px;margin:22px 0 10px}.bigtrace .trace{width:100%}
+@media (min-width:641px){.bigtrace .trace text{font-size:6px}}
+.grade-sum{max-width:620px}
 .stack{display:flex;height:10px;gap:2px;margin:4px 0 6px;max-width:290px}
+.stack.big{height:18px;max-width:none}
 .stack i{display:block;border-radius:1px;min-width:3px;background:currentColor}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .chip{font:inherit;font-size:.875rem;border:1px solid #b9c4cd;background:#fff;color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.finding{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:44px minmax(0,1fr) 330px;gap:6px 20px}
+.finding{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:44px minmax(0,1fr) 180px;gap:6px 20px}
 .finding:target,.claim:target{background:var(--mark);box-shadow:0 0 0 12px var(--mark)}
 .finding .hid{font-weight:600;color:var(--soft);text-decoration:none}.finding .hid:hover{text-decoration:underline}
 .finding .st{margin:0;font-family:var(--serif);font-size:1.1875rem;line-height:1.4}
-.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.875rem;margin:0}
-.verdicts dt{color:var(--soft)}.verdicts dd{margin:0}
 .finding details{grid-column:2/-1}
 summary{cursor:pointer}
 .finding summary{color:var(--link);font-size:.875rem;width:max-content;max-width:100%}
 .finding .inner{padding:12px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;font-size:.9375rem}
-.finding .inner>.full{grid-column:1/-1}
 .finding h4,.claim h4{font:600 .875rem/1.4 var(--sans);margin:0 0 4px}
 .clist{list-style:none;padding:0;margin:0}.clist li{margin:0 0 10px}
 .claim{border-top:1px solid var(--line)}
@@ -141,17 +136,16 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:30px 0 40
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px}
 footer ul{list-style:none;padding:0;margin:0}footer p{margin:0 0 8px}
 @media (max-width:900px){.record{grid-template-columns:1fr;gap:28px}.record aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
-.finding{grid-template-columns:36px minmax(0,1fr)}.finding .verdicts{grid-column:2/-1;margin-top:6px}
+.finding{grid-template-columns:36px minmax(0,1fr)}.finding .verdict{grid-column:2/-1}
 .registry{grid-template-columns:1fr;gap:20px}.rail>summary{display:block;font-weight:500;border:1px solid #b9c4cd;border-radius:6px;padding:9px 12px}.rail[open]>summary{margin-bottom:14px}}
 @media (max-width:640px){.wrap{padding:0 18px}main{padding:30px 0 52px}section{margin-top:48px}
 .top .wrap{gap:0 18px;padding-top:12px}.top nav{order:3;flex-basis:100%;gap:18px;overflow-x:auto}.top nav a{padding:10px 0 9px}.draft{margin-left:auto}
-.two,.finding .inner,.toc{grid-template-columns:1fr;columns:1}.compare .trace text{display:none}
+.two,.finding .inner,.toc{grid-template-columns:1fr;columns:1}
 .matrix,.matrix tbody,.matrix tr,.matrix th,.matrix td{display:block;width:auto}.matrix thead{display:none}
 .matrix tr{border-bottom:1px solid var(--line);padding:12px 0}.matrix th,.matrix td{border:0;padding:3px 0}.matrix tbody th{width:auto}
-.matrix td::before{content:attr(data-l);display:inline-block;width:60px;font-size:.875rem;color:var(--soft)}.matrix td{display:flex;align-items:center}.matrix .group{border:0;padding-bottom:0}.matrix .group th{padding-top:16px}
-.compare th,.compare td{padding-right:12px}.compare tbody th{font-size:.875rem}.compare thead th{font-size:1.0625rem}
+.matrix .group{border:0;padding-bottom:0}.matrix .group th{padding-top:16px}
 .claim>summary,.hit{grid-template-columns:minmax(0,1fr) 20px}.claim>summary .cs{grid-column:1/2;grid-row:2}.claim>summary::after{grid-column:2;grid-row:1}
 .hit{grid-template-columns:1fr}.claim .body{padding-left:0}.bar-top{flex-direction:column}
 footer .wrap{grid-template-columns:1fr}}
-@media (max-width:420px){h1{font-size:1.65rem;hyphens:auto;overflow-wrap:break-word}.verdicts .o,.compare .o{white-space:normal}.verdicts>div,.finding>*{min-width:0}.finding{grid-template-columns:30px minmax(0,1fr);gap:6px 10px}.finding .inner,.finding p,.compare td,.compare th{overflow-wrap:anywhere}.compare th,.compare td{padding-right:8px}.legend{gap:4px 16px}}
+@media (max-width:420px){h1{font-size:1.65rem;hyphens:auto;overflow-wrap:break-word}.finding .o{white-space:normal}.finding>*{min-width:0}.finding{grid-template-columns:30px minmax(0,1fr);gap:6px 10px}.finding .inner,.finding p{overflow-wrap:anywhere}.legend{gap:4px 16px}}
 @media print{.top nav,.chips,.bar-top,.rail{display:none}}

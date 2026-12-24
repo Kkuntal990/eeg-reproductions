@@ -14,26 +14,26 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 48 30" aria-hidden="true"><path fill="none" stroke="#1c4f8f" stroke-width="2.6" stroke-linecap="round" d="M0 15H6.72C9.6 15 9.12 3 12 3S14.4 15 17.28 15H24M24 15H30.72C33.6 15 33.12 27 36 27S38.4 15 41.28 15H48"/></svg>EEG Reproductions</a><nav aria-label="Main"><a href="../papers/index.html">Papers</a><a href="../claims/index.html">Claims</a><a href="../results/index.html">Results</a><a href="../method/index.html">Method</a><a href="../try/index.html" aria-current=page>Try Encore</a></nav><span class="draft">Draft for review</span></div></header>
 <main id="main"><div class="wrap">
 <h1>Try Encore on a paper</h1>
-<p style="margin-top:14px">Encore is a public command-line tool. You run it from your own machine with your own Claude login. The runs on this site used <a href="https://pypi.org/project/encore-science/0.2.0/">version 0.2.0</a>.</p>
+<p style="margin-top:14px">Encore is a public command-line tool. You run it from your own machine with your own Claude login. Our agent is built on <a href="https://pypi.org/project/encore-science/0.2.0/">version 0.2.0</a> and has not been released yet, so this is the closest thing you can run yourself.</p>
 <section><h2 id="need">What you need</h2><ul><li>Python 3.10 or later, and git</li><li><a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a>, signed in to a Claude account or with an API key</li><li>the paper, as a PDF or text file</li><li>its dataset, in a folder or at a public URL</li></ul></section>
 <section><h2 id="run">Run a check</h2>
-<p>Install the version tested here:</p><pre><code>pip install encore-science==0.2.0</code></pre>
+<p>Install the version we built on:</p><pre><code>pip install encore-science==0.2.0</code></pre>
 <p>Point it at the data and the paper. This example assumes that you have downloaded an OpenNeuro dataset into the folder <code>ds004902</code>:</p><pre><code>encore check ./ds004902/ --paper paper.pdf --full</code></pre>
-<p>Without <code>--full</code>, Encore does a quick check that its documentation puts at one to three hours. With it, an independent agent also reviews the work twice, as in the runs shown here. Those took 1 to 16 hours and $15 to $54 per paper at API prices.</p>
+<p>Without <code>--full</code>, Encore does a quick check that its documentation puts at one to three hours. With it, an independent agent also reviews the work twice. Our agent's runs, which follow the same full steps, took 2 to 11 hours and $22 to $50 per paper at API prices.</p>
 <p>To see how a run is going, or to continue one that stopped, use:</p><pre><code>encore status
 encore check ./ds004902/ --paper paper.pdf --full   # the same command resumes the run</code></pre>
 <p>The results go to a new folder named after the dataset and date. Open <code>report.md</code> there first. It lists every claim with its outcome and points to the notebooks.</p></section>
 <section><h2 id="data">Where your data goes</h2>
 <p>The analysis code runs on your machine, but the agents are Claude. Whatever they read, including the paper, parts of your files and the results, is processed by the Claude service you are signed in to. This is true even when the dataset is a local folder, so check that you may share the data that way.</p>
 <p>Nothing is published to the Encore registry automatically. Asking for a registry run is a separate command, <code>encore request</code>.</p></section>
-<section><h2 id="fork">How EEG v2 differs</h2>
-<p>EEG v2 is an experimental fork and has not been released. The package above is unmodified Encore, which made the runs labelled “Encore” on this site. The fork keeps Encore's steps and adds one result per claim, a single primary analysis, decision rules by type of statistic, EEG data checks and a search for the right deposit. <a href="../method/index.html#fork">Compare the two</a>.</p>
-<p>A newer Encore, 0.3.0, is on PyPI. We have not tested it, and its results may differ from those shown here.</p></section>
+<section><h2 id="fork">How our agent differs</h2>
+<p>The package above is Encore as published. It does not include our EEG rules, so its results will not match the ones on this site exactly. <a href="../method/index.html#fork">See what we added</a>.</p>
+<p>A newer Encore, 0.3.0, is on PyPI. We have not tested it.</p></section>
 <section><h2 id="before">Before you rely on a result</h2><ul><li>Read the notes and the notebook behind any verdict that matters to you.</li><li>Treat “not reproduced” as a question to look into. The agent may have made the mistake.</li></ul>
 <p>More detail is in the <a href="https://github.com/encorescience/encore-protocol">Encore source</a> and on <a href="https://encorescience.org/">encorescience.org</a>.</p></section>
 </div></main>
 <footer><div class="wrap"><div><p>Made by AI agents. No EEG expert has reviewed these results. A verdict of “not reproduced” can be the agent's failure, and is not a finding that the paper is wrong.</p>
-<p>Built on 22 December 2026 from the archived records of test rounds 1 to 4. EEG v2 is an experimental fork of <a href="https://encorescience.org/">Encore</a>. This draft is not part of the Encore Science site.</p></div>
+<p>Built on 23 December 2026 from archived run records. The agent is an experimental fork of <a href="https://encorescience.org/">Encore</a>. This draft is not part of the Encore Science site.</p></div>
 <ul><li><a href="../data/results.json">Data as JSON</a></li><li><a href="../method/index.html#limits">Limits</a></li><li><a href="../assets/fonts/LICENSES.txt">Font licences</a></li></ul></div></footer>
 <script src="../assets/site.js"></script>
 </body>
